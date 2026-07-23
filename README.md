@@ -1,7 +1,7 @@
 # Azure FinOps: Architectural Cost Audit, Budget Remediation & Environment Lifecycle Management
 
 ## 📌 Project Overview
-This project showcases production-ready **Cloud Financial Operations (FinOps)**, proactive governance, and cost optimization strategies within Microsoft Azure. Following a routine cost-analysis sweep of a sandbox lab environment, a significant spending anomaly was identified, diagnosed, and remediated. This case study demonstrates how to aggressively manage cloud spend, enforce strict budget safety nets, and implement ephemeral infrastructure lifecycle management to eliminate "cloud sprawl."
+This project showcases **Cloud Financial Operations (FinOps)**, proactive governance, and cost optimization strategies within Microsoft Azure. Following a routine cost-analysis on the lab environment, a significant spending anomaly was identified, diagnosed, and remediated. This case study demonstrates how to aggressively manage cloud spend, enforce strict budget safety nets, and implement ephemeral infrastructure lifecycle management to eliminate "cloud sprawl."
 
 ---
 
@@ -13,7 +13,8 @@ During a cost-monitoring audit of the active subscription, the tenant registered
 *   **Impact Metric**: A single security asset accounted for **97.2%** of the entire environment's financial footprint.
 
 ### Cost Analysis Dashboard Baseline
-![Azure Cost Dashboard](./images/cost-dashboard-anomaly.png)
+<img width="1082" height="862" alt="Screenshot 2026-07-23 112502" src="https://github.com/user-attachments/assets/fed4e965-70a3-4ff0-a30a-f4978007be7b" />
+
 
 ### Architectural Post-Mortem
 While enterprise-grade firewalls offer critical packet filtering, their static, hourly base runtime fees make them highly cost-prohibitive for non-production sandboxes when left unmanaged. Leaving this resource active would completely deplete available cloud credits prematurely without delivering equivalent business utility.
@@ -40,7 +41,9 @@ To prevent future architectural cost overruns, a strict subscription-wide financ
 *   **Notification Vector**: Automated SMTP alerting routed directly to the systems administrator to initiate manual or automated remediation if breached.
 
 ### Budget Strategy Implementation
-![Azure Budget Configuration](./images/budget-alert-remediation.png)
+<img width="1078" height="865" alt="Screenshot 2026-07-23 113725" src="https://github.com/user-attachments/assets/a75789ec-0878-4bf0-a1a3-11fbb0c28a15" />
+<img width="1044" height="865" alt="Screenshot 2026-07-23 114151" src="https://github.com/user-attachments/assets/e79a83cc-41ec-4bc5-a379-c3d3a77826f2" />
+
 
 ---
 
@@ -57,7 +60,6 @@ Using **Azure Resource Schedules**, the virtual compute assets inside the worksp
 ---
 
 ## 🛑 Phase 5: Complete Environment Tear-Down & Lifecycle Management
-Once the necessary analytical data, system configurations, and dashboard screenshots were captured for portfolio documentation, the entire infrastructure footprint was completely decommissioned.
 
 ### Complete Footprint Deletion
 Instead of manually purging individual component dependencies (which risks leaving behind "zombie" billing items like orphan public IPs or managed storage disks), the entire parent Resource Group was targeted for absolute destruction:
@@ -67,7 +69,7 @@ az group delete --name prod-rg --yes --no-wait
 
 ### Strategic Benefits
 * **Absolute Cost Containment**: Immediate termination of the hourly billing run-rate across all child dependencies.
-* **Ephemeral Infrastructure Mastery**: Demonstrates an understanding of spinning environments up on-demand for isolated testing and cleanly executing lifecycle tear-downs to optimize cloud efficiency.
+
 
 ---
 
